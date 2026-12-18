@@ -240,3 +240,30 @@ button.linkbtn{background:none;border:0;box-shadow:none;color:#7a5a44;text-shado
 .about{margin:6px 0 0;text-align:center}
 .offc{display:block;margin:4px 0 2px;font:700 14px var(--pop)}
 .offc input{width:20px;height:20px;vertical-align:-4px}
+/* ---------- heat meter, lens, time attack, lock ---------- */
+#heat{position:fixed;inset:0;z-index:5;pointer-events:none;transition:box-shadow .6s}
+#heat.h0{box-shadow:inset 0 0 90px 30px rgba(60,140,255,.7)}
+#heat.h1{box-shadow:inset 0 0 100px 34px rgba(255,150,30,.75)}
+#heat.h2{box-shadow:inset 0 0 110px 40px rgba(255,40,30,.8);animation:heatp 1s ease-in-out infinite alternate}
+@keyframes heatp{to{box-shadow:inset 0 0 140px 54px rgba(255,40,30,.92)}}
+#heat span{position:absolute;left:50%;bottom:172px;transform:translateX(-50%);white-space:nowrap;font:900 20px var(--pop);color:#fff;text-shadow:var(--ol);padding:5px 16px 6px;border-radius:999px;border:3px solid #fff;box-shadow:0 0 0 2.5px var(--ink),0 4px 0 2.5px var(--ink)}
+#heat.h0 span{background:linear-gradient(#5aa0ff,#2552c0)}
+#heat.h1 span{background:linear-gradient(#ffc04d,#e0780e)}
+#heat.h2 span{background:linear-gradient(#ff6a55,#c71f24);animation:hbeat .8s ease-out infinite}@keyframes hbeat{0%{transform:translateX(-50%) scale(1.15)}30%{transform:translateX(-50%) scale(1)}}
+#bLens.used{opacity:.45;filter:grayscale(1)}
+#bLens.on{background:linear-gradient(#fff3a8,#ffd23f)}
+.tamodes{display:flex;gap:10px;justify-content:center;margin:6px 0}
+.tamodes button{flex:1;max-width:150px}
+.tamodes button small{display:block;font-size:12px;font-weight:700;opacity:.85}
+.talist{list-style:none;margin:8px auto;padding:0;width:min(320px,100%);text-align:left}
+.talist li{display:flex;align-items:center;gap:8px;padding:4px 6px;border-bottom:2px dashed rgba(42,22,14,.18);font:700 15px var(--pop)}
+.talist li svg{width:34px;height:24px;flex:none}
+.talist li b{margin-left:auto;font-variant-numeric:tabular-nums}
+.talist li.no b{color:#a33}
+.lockbox{margin:8px 0 12px;padding:12px;border-radius:16px;background:#fff5d6;border:3px dashed #e0a21a;font:700 15px/1.6 var(--pop)}
+.lockbox b{font-size:22px;color:var(--red)}
+.best{font:900 16px var(--pop);color:#b0721a}
+.best.new{color:var(--red);animation:beat .8s ease-out infinite}
+.envrow{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:6px auto;max-width:300px}.envrow svg{width:44px;height:31px}.tahead{margin:12px 0 4px}.tahead small{font-size:13px}
+
+@media (orientation:landscape) and (max-height:560px){#heat span{bottom:24px}}

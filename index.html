@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="./src/style.css">
 </head>
 <body>
-<div id="load">よみこみ中…</div>
+<div id="load">読みこみ中…</div>
 
 <div id="sTitle" class="scr burst n hide">
  <h1 class="logo"><small class="gt w" data-t="親子でクリスマスかくれんぼ"><i>親子でクリスマスかくれんぼ</i></small><span class="gt" data-t="ひみつの"><i>ひみつの</i></span><br><span class="gt" data-t="サンタレター"><i>サンタレター</i></span></h1>
@@ -26,24 +26,24 @@
   <div class="tab">どうする？</div>
   <div id="notice" class="notice hide"></div>
   <div class="modes">
-   <button id="bModeKid" class="mode grn"><b><svg viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="18" rx="2" fill="#fff" stroke="#2a160e" stroke-width="2.4"/><path d="M4 9l12 9 12-9" fill="none" stroke="#2a160e" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="18" r="2.6" fill="#e0322c" stroke="#2a160e" stroke-width="1.2"/></svg></b><span>手紙を かくす<small>えの手紙を かいて へやにかくす。だれかのサンタが さがしにくるよ</small></span></button>
-   <button id="bModeSanta" class="mode"><b><svg viewBox="0 0 32 32"><path d="M6 24C8 11 18 5 27 8c-3 2-5 7-3 16z" fill="#e0322c" stroke="#2a160e" stroke-width="2.2" stroke-linejoin="round"/><circle cx="27.5" cy="8" r="3.2" fill="#fff" stroke="#2a160e" stroke-width="2"/><rect x="3" y="22" width="24" height="6" rx="3" fill="#fff" stroke="#2a160e" stroke-width="2.2"/></svg></b><span>手紙を さがす<small>サンタになって、だれかが かくした手紙を 90秒で さがそう</small></span></button>
-   <button id="bModeDuo" class="mode sub"><b><svg viewBox="0 0 32 32"><rect x="9" y="3" width="14" height="26" rx="3" fill="#fff" stroke="#2a160e" stroke-width="2.4"/><path d="M2 20l5-4v8zM30 12l-5 4V8z" fill="#2a160e"/></svg></b><span>ふたりで あそぶ<small>スマホ1台を こうたいで（ほぞんなし）</small></span></button>
+   <button id="bModeKid" class="mode grn"><b><svg viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="18" rx="2" fill="#fff" stroke="#2a160e" stroke-width="2.4"/><path d="M4 9l12 9 12-9" fill="none" stroke="#2a160e" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="18" r="2.6" fill="#e0322c" stroke="#2a160e" stroke-width="1.2"/></svg></b><span>手紙をかくす<small>絵の手紙をかいて部屋にかくそう。だれかのサンタがさがしに来るよ</small></span></button>
+   <button id="bModeSanta" class="mode"><b><svg viewBox="0 0 32 32"><path d="M6 24C8 11 18 5 27 8c-3 2-5 7-3 16z" fill="#e0322c" stroke="#2a160e" stroke-width="2.2" stroke-linejoin="round"/><circle cx="27.5" cy="8" r="3.2" fill="#fff" stroke="#2a160e" stroke-width="2"/><rect x="3" y="22" width="24" height="6" rx="3" fill="#fff" stroke="#2a160e" stroke-width="2.2"/></svg></b><span>手紙をさがす<small id="santaSub">サンタになって、だれかがかくした手紙を90秒でさがそう。5通・10通のタイムアタックも！</small></span></button>
+   <button id="bModeDuo" class="mode sub"><b><svg viewBox="0 0 32 32"><rect x="9" y="3" width="14" height="26" rx="3" fill="#fff" stroke="#2a160e" stroke-width="2.4"/><path d="M2 20l5-4v8zM30 12l-5 4V8z" fill="#2a160e"/></svg></b><span>ふたりで遊ぶ<small>1台のスマホを交代で使う（保存なし）</small></span></button>
   </div>
   <div class="row"><button id="bMine" class="sub small">わたしの手紙</button></div>
-  <p class="about"><button id="bAbout" class="linkbtn">このサイトについて（ほぞんするもの）</button></p>
+  <p class="about"><button id="bAbout" class="linkbtn">このサイトについて（保存するもの）</button></p>
   <p class="how">スマホ：左のスティックで歩く／画面をドラッグで見回す<br>パソコン：WASDで歩く／ドラッグで見回す／Cでしゃがむ</p>
  </div>
  <div class="paper hide" id="duoPaper">
-  <div class="tab">ふたりで あそぶ</div>
+  <div class="tab">ふたりで遊ぶ</div>
   <div class="steps">
    <div><b><svg viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="18" rx="2" fill="#fff" stroke="#2a160e" stroke-width="2.4"/><path d="M4 9l12 9 12-9" fill="none" stroke="#2a160e" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="18" r="2.6" fill="#e0322c" stroke="#2a160e" stroke-width="1.2"/></svg></b><span>子供が家の中を歩いて、ほしいものを書いた手紙をかくす</span></div>
    <div><b><svg viewBox="0 0 32 32"><rect x="9" y="3" width="14" height="26" rx="3" fill="#fff" stroke="#2a160e" stroke-width="2.4"/><path d="M2 20l5-4v8zM30 12l-5 4V8z" fill="#2a160e"/></svg></b><span>スマホをサンタ役にわたす</span></div>
-   <div><b><svg viewBox="0 0 32 32"><path d="M6 24C8 11 18 5 27 8c-3 2-5 7-3 16z" fill="#e0322c" stroke="#2a160e" stroke-width="2.2" stroke-linejoin="round"/><circle cx="27.5" cy="8" r="3.2" fill="#fff" stroke="#2a160e" stroke-width="2"/><rect x="3" y="22" width="24" height="6" rx="3" fill="#fff" stroke="#2a160e" stroke-width="2.2"/></svg></b><span>サンタが煙突から飛びこんでくる！ 鈴の音と足あとをたよりに、時間内にぜんぶ見つけたらサンタの勝ち</span></div>
+   <div><b><svg viewBox="0 0 32 32"><path d="M6 24C8 11 18 5 27 8c-3 2-5 7-3 16z" fill="#e0322c" stroke="#2a160e" stroke-width="2.2" stroke-linejoin="round"/><circle cx="27.5" cy="8" r="3.2" fill="#fff" stroke="#2a160e" stroke-width="2"/><rect x="3" y="22" width="24" height="6" rx="3" fill="#fff" stroke="#2a160e" stroke-width="2.2"/></svg></b><span>サンタが煙突から飛びこんでくる！鈴の音と足あとをたよりに、時間内にぜんぶ見つけたらサンタの勝ち</span></div>
   </div>
   <div class="opt">手紙の数<div class="seg" data-k="n"><button data-v="1">1通</button><button data-v="2">2通</button><button data-v="3">3通</button></div></div>
   <div class="opt">さがす時間<div class="seg" data-k="time"><button data-v="60">60秒</button><button data-v="90">90秒</button><button data-v="120">120秒</button></div></div>
-  <button id="bStart" class="big">あそぶ！</button>
+  <button id="bStart" class="big">遊ぶ！</button>
   <div class="row"><button id="bDuoBack" class="sub small">もどる</button></div>
  </div>
 </div>
@@ -51,7 +51,7 @@
 <div id="sDraw" class="scr burst g hide">
  <div class="paper drawp">
   <div class="tab g">サンタさんへの手紙</div>
-  <p class="dwarn">ほしいものを <b>え</b>で かいてね<br><em>なまえや じゅうしょは かかないでね</em></p>
+  <p class="dwarn">ほしいものを<b>絵</b>でかいてね<br><em>名前や住所はかかないでね</em></p>
   <div class="dpad"><canvas id="drawC"></canvas></div>
   <div class="pens" id="pens"></div>
   <div class="dtools"><div class="seg" id="widths"></div><button id="bUndoDraw" class="sub small">もどす</button><button id="bClearDraw" class="sub small">ぜんぶけす</button></div>
@@ -62,19 +62,19 @@
 <div id="sAbout" class="scr burst n hide">
  <div class="paper post aboutp">
   <div class="tab">このサイトについて</div>
-  <h3>ほぞんするもの</h3>
+  <h3>保存するもの</h3>
   <ul>
-   <li>かいた手紙の絵（線のデータ）と、ふうとうの色</li>
+   <li>かいた手紙の絵（線のデータ）と、封筒の色</li>
    <li>かくし場所・足あと・開けっぱなしにした物</li>
-   <li>あそんだ記録（見つけたか、かかった秒数）</li>
-   <li>つうほうの理由（えらんだ項目だけ）</li>
+   <li>遊んだ記録（見つけたか、かかった秒数）</li>
+   <li>通報の理由（えらんだ項目だけ）</li>
    <li>ブラウザごとの番号（ランダムな番号。「わたしの手紙」や1日5通までの上限に使います）</li>
   </ul>
   <h3>あつめないもの</h3>
-  <p>なまえ・メールアドレス・住所・電話番号・位置情報などは あつめません。アカウント登録もいりません。</p>
-  <h3>みんなで あそぶための おやくそく</h3>
-  <p>手紙は 知らない人も 見ます。なまえや 住所、顔など、だれか わかるものは かかないでね。よくない手紙は「つうほう」できます。3件 つうほうされると 自動で かくれて、運営が かくにんします。運営の判断で 手紙を けすことがあります。</p>
-  <p class="note2">データは Supabase（データベースのサービス）に ほぞんしています。音楽は 著作権の切れた曲（ジングルベル、We Wish You a Merry Christmas）の アレンジです。</p>
+  <p>名前・メールアドレス・住所・電話番号・位置情報などは集めません。アカウント登録もいりません。</p>
+  <h3>みんなで遊ぶためのお約束</h3>
+  <p>手紙は知らない人も見ます。名前や住所、顔など、だれかわかるものはかかないでね。よくない手紙は「通報」できます。3件通報されると自動でかくれて、運営が確認します。運営の判断で手紙を消すことがあります。</p>
+  <p class="note2">データは Supabase（データベースのサービス）に保存しています。音楽は著作権の切れた曲（ジングルベル、We Wish You a Merry Christmas）のアレンジです。</p>
   <div class="row"><button id="bAboutBack" class="sub">とじる</button></div>
  </div>
 </div>
@@ -108,14 +108,15 @@
   <svg class="ico" viewBox="0 0 96 96"><path d="M16 66C20 32 46 16 76 26c-9 5-13 18-9 40z" fill="#e0322c" stroke="#2a160e" stroke-width="4" stroke-linejoin="round"/><circle cx="78" cy="26" r="9" fill="#fff" stroke="#2a160e" stroke-width="4"/><rect x="8" y="62" width="66" height="17" rx="8.5" fill="#fff" stroke="#2a160e" stroke-width="4"/></svg>
   <h2><span class="gt" data-t="かくしおわり！"><i>かくしおわり！</i></span></h2>
   <p>スマホをサンタ役にわたしてね。<br>子供は画面を見ないでね</p>
-  <p class="lead">20秒ごとに手紙の鈴が鳴るよ。音のする方へ！ 粉砂糖の足あとや、開けっぱなしの物も手がかり</p>
+  <p class="lead">20秒ごとに手紙の鈴が鳴るよ。音のする方へ！粉砂糖の足あとや、開けっぱなしの物も手がかり</p>
   <button id="bParentGo" class="big">サンタ、出発！</button>
  </div>
 </div>
 <div id="count" class="hide"></div>
 <div id="top" class="hide"></div>
 <button id="mute" class="hide" aria-label="音を切る"></button>
-<div id="tools" class="hide"><button id="bGive" class="sub ibtn" aria-label="こうさん"><svg viewBox="0 0 26 26"><path d="M6 24V3" stroke="#2b1810" stroke-width="3" stroke-linecap="round"/><path d="M7 4h14l-3 5 3 5H7z" fill="#fff" stroke="#2b1810" stroke-width="2.2" stroke-linejoin="round"/></svg>こうさん</button></div>
+<div id="heat" class="hide"></div>
+<div id="tools" class="hide"><button id="bLens" class="sub ibtn" aria-label="虫めがね"><svg viewBox="0 0 26 26"><circle cx="11" cy="11" r="7" fill="#bfe3ff" stroke="#2b1810" stroke-width="2.6"/><path d="M16 16l7 7" stroke="#2b1810" stroke-width="3.4" stroke-linecap="round"/></svg>虫めがね</button><button id="bGive" class="sub ibtn" aria-label="こうさん"><svg viewBox="0 0 26 26"><path d="M6 24V3" stroke="#2b1810" stroke-width="3" stroke-linecap="round"/><path d="M7 4h14l-3 5 3 5H7z" fill="#fff" stroke="#2b1810" stroke-width="2.2" stroke-linejoin="round"/></svg>こうさん</button></div>
 <div id="toast" class="hide"></div>
 <div id="mark" class="hide">ここ！</div>
 <div id="joy" class="hide" aria-label="歩くスティック"><div id="knob"></div></div>

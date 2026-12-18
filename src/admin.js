@@ -4,7 +4,7 @@ import {renderArt} from './art.js';
 
 const app = document.getElementById('app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-const REASON = {personal: 'なまえ・じゅうしょ', bad: 'いやな え・ことば', other: 'そのほか'};
+const REASON = {personal: '名前・住所', bad: 'いやな絵・ことば', other: 'そのほか'};
 let filter = 'reported';
 
 async function start() {
@@ -41,7 +41,7 @@ function notAdmin(user) {
 
 async function list() {
   const tabs = [['reported', '通報された'], ['new', '新しい順（ぜんぶ）'], ['hidden', '非表示中'], ['official', '運営の手紙']];
-  app.innerHTML = `<div class="tabs">${tabs.map(([k, t]) => `<button data-f="${k}" class="${k === filter ? 'on' : ''}">${t}</button>`).join('')}<button id="bRe">↻ 更新</button></div><div id="list">よみこみ中…</div>`;
+  app.innerHTML = `<div class="tabs">${tabs.map(([k, t]) => `<button data-f="${k}" class="${k === filter ? 'on' : ''}">${t}</button>`).join('')}<button id="bRe">↻ 更新</button></div><div id="list">読みこみ中…</div>`;
   app.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filter = b.dataset.f; list(); });
   document.getElementById('bRe').onclick = list;
   const {data, error} = await sb.rpc('admin_list', {p_filter: filter});
@@ -54,8 +54,8 @@ async function list() {
     <div class="meta"><b>${esc(l.code)}</b>
       <span class="tag ${l.status === 'public' ? 'pub' : 'hid'}">${l.status === 'public' ? '公開中' : '非表示'}</span>
       ${l.official ? '<span class="tag off">運営</span>' : ''}
-      ${l.report_count ? `<span class="tag rep">通報 ${l.report_count}</span>` : ''}</div>
-    <div class="meta">挑戦 ${l.play_count} ／ 発見 ${l.found_count}${l.best_ms != null ? ` ／ 最速 ${(l.best_ms / 1000).toFixed(1)}秒` : ''}</div>
+      ${l.report_count ? `<span class="tag rep">通報${l.report_count}</span>` : ''}</div>
+    <div class="meta">挑戦${l.play_count}人・発見${l.found_count}人${l.best_ms != null ? `・最速${(l.best_ms / 1000).toFixed(1)}秒` : ''}</div>
     <div class="meta">${new Date(l.created_at).toLocaleString('ja-JP')}</div>
     ${l.reasons && l.reasons.length ? `<div class="reasons">理由：${l.reasons.map(r => esc(REASON[r] || r)).join('、')}</div>` : ''}
     <div class="acts">
@@ -71,7 +71,7 @@ async function list() {
       if (a === 'hide') r = await sb.rpc('admin_set_status', {p_id: l.id, p_status: 'hidden'});
       if (a === 'show') r = await sb.rpc('admin_set_status', {p_id: l.id, p_status: 'public'});
       if (a === 'official') r = await sb.rpc('admin_set_official', {p_id: l.id, p_official: !l.official});
-      if (a === 'del') { if (!confirm(`手紙 ${l.code} を完全に削除します。元に戻せません。よいですか？`)) return; r = await sb.rpc('admin_delete', {p_id: l.id}); }
+      if (a === 'del') { if (!confirm(`手紙${l.code} を完全に削除します。元に戻せません。よいですか？`)) return; r = await sb.rpc('admin_delete', {p_id: l.id}); }
       if (r && r.error) alert('エラー：' + r.error.message); else list();
     });
   });

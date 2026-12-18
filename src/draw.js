@@ -57,7 +57,7 @@ $('#widths').innerHTML = WIDTHS.map((w, i) => `<button data-w="${i}" aria-label=
 $('#pens').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.p === 'e') eraser = true; else { eraser = false; pen = +b.dataset.p; } updTools(); };
 $('#widths').onclick = e => { const b = e.target.closest('button'); if (!b) return; wi = +b.dataset.w; updTools(); };
 $('#bUndoDraw').onclick = () => { const s = strokes.pop(); if (s) total -= s[2].length / 2; redraw(); };
-$('#bClearDraw').onclick = () => { if (!strokes.length || !confirm('ぜんぶ けしていい？')) return; strokes = []; total = 0; redraw(); };
+$('#bClearDraw').onclick = () => { if (!strokes.length || !confirm('全部消していい？')) return; strokes = []; total = 0; redraw(); };
 addEventListener('resize', () => { if (!$('#sDraw').classList.contains('hide')) sizeCanvas(); });
 
 /** お絵かき画面をひらく */
