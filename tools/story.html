@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>インスタのストーリー画像（1080×1920・公開しない）</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Yusei+Magic&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../src/style.css">
+<style>
+html,body{margin:0;overflow:hidden;background:#1a0f0c}
+.st{position:relative;width:1080px;height:1920px;overflow:hidden;isolation:isolate;background:url(room.png) center 62%/cover no-repeat}
+.st::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(120,14,18,.92) 0%,rgba(150,20,24,.72) 30%,rgba(0,0,0,0) 46%,rgba(0,0,0,0) 62%,rgba(90,10,14,.86) 80%,rgba(70,8,10,.96) 100%)}
+.hey{position:absolute;left:50%;top:150px;transform:translateX(-50%) rotate(-3deg);white-space:nowrap;font:900 46px/1 var(--pop);color:#fff;text-shadow:var(--ol3);padding:18px 40px 20px;border:6px solid #fff;border-radius:999px;background:linear-gradient(#5aa2ff 0 46%,var(--blue) 54%);box-shadow:0 0 0 5px var(--ink),0 10px 0 5px var(--ink)}
+.logo{position:absolute;left:0;right:0;top:270px;font-size:146px;animation:none}
+.logo .lsub{font-size:40px;padding:14px 32px 16px;border-width:5px;margin-bottom:22px;box-shadow:0 0 0 4px var(--ink),0 8px 0 4px var(--ink)}
+.catch{position:absolute;left:0;right:0;top:790px;text-align:center;font:900 68px/1.2 var(--pop);transform:rotate(-3deg)}
+.card{position:absolute;left:90px;top:925px;width:360px;height:370px;transform:rotate(-7deg);padding:24px 24px 16px;background:repeating-linear-gradient(transparent 0 39px,rgba(39,64,139,.16) 39px 41px) 0 24px,#fff}
+.card .dear{font:400 34px var(--hand);color:var(--pen);margin:0}
+.card svg{width:310px;height:270px;display:block;margin:10px auto 0}
+.mark{position:absolute;right:170px;top:1010px;font:900 54px var(--pop);color:#fff;text-shadow:var(--ol3);text-align:center;transform:rotate(6deg)}
+.mark::after{content:"";display:block;width:0;margin:6px auto 0;border:26px solid transparent;border-top:34px solid var(--gold);border-bottom:0;filter:drop-shadow(0 6px 0 var(--ink))}
+.feats{position:absolute;left:70px;right:70px;top:1335px;display:flex;flex-direction:column;gap:14px}
+.feats div{display:flex;align-items:center;gap:20px;font:900 35px/1.2 var(--pop);color:var(--ink);background:#fffaf0;border:5px solid var(--ink);border-radius:30px;padding:12px 24px;box-shadow:0 8px 0 var(--ink)}
+.feats i{font-style:normal;font-size:46px;flex:none}
+.feats em{margin-left:auto;font:900 26px var(--pop);font-style:normal;color:#fff;text-shadow:var(--ol);white-space:nowrap;padding:8px 16px;border:4px solid #fff;border-radius:999px;background:linear-gradient(#ffcf4a,#e08a10);box-shadow:0 0 0 3px var(--ink);transform:rotate(4deg)}
+.cta{position:absolute;left:0;right:0;top:1672px;text-align:center;font:900 78px/1 var(--pop)}
+.cta small{display:block;margin-top:18px;font:700 30px var(--pop);color:#ffe9c2;text-shadow:0 2px 0 var(--ink);letter-spacing:.02em}
+</style>
+</head>
+<body>
+<div class="st">
+ <div class="hey">クリスマスのゲームを作りました！</div>
+ <h1 class="logo"><small class="lsub">親子でクリスマスかくれんぼ</small><span class="gt" data-t="ひみつの"><i>ひみつの</i></span><br><span class="gt" data-t="サンタレター"><i>サンタレター</i></span></h1>
+ <div class="catch"><span class="gt w" data-t="この手紙、見つけられる？"><i>この手紙、見つけられる？</i></span></div>
+ <div class="paper card"><p class="dear">サンタさんへ</p>
+  <svg viewBox="0 0 370 330" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M70 150h150v130H70z" stroke="#e0322c" stroke-width="9"/>
+   <path d="M60 120h170v32H60z" stroke="#e0322c" stroke-width="9"/>
+   <path d="M145 120v160" stroke="#ffb52b" stroke-width="12"/>
+   <path d="M145 118c-20-40-62-44-58-14 4 22 40 18 58 14zM145 118c20-40 62-44 58-14-4 22-40 18-58 14z" stroke="#ffb52b" stroke-width="9"/>
+   <path d="M290 40l12 26 28 3-21 19 6 28-25-14-25 14 6-28-21-19 28-3z" stroke="#ffb52b" stroke-width="7"/>
+   <path d="M262 280c-6-40 8-74 34-80l-4-26 20 18 20-18-4 26c26 6 36 40 28 80z" stroke="#8a5a3c" stroke-width="8"/>
+   <circle cx="300" cy="226" r="4" fill="#2a160e"/><circle cx="326" cy="226" r="4" fill="#2a160e"/>
+   <path d="M306 242q7 6 14 0" stroke="#2a160e" stroke-width="5"/>
+   <path d="M40 60c-14-16-36 4-18 22l18 16 18-16c18-18-4-38-18-22z" stroke="#ff6fae" stroke-width="7"/>
+  </svg>
+ </div>
+ <div class="mark">どこ？</div>
+ <div class="feats">
+  <div><i>✉️</i>絵の手紙をかいて、部屋にかくす</div>
+  <div><i>🎅</i>サンタになって90秒でさがす</div>
+  <div><i>⏱️</i>タイムアタック<em>🔒12/21解禁</em></div>
+ </div>
+ <div class="cta"><span class="gt" data-t="遊んでね！"><i>遊んでね！</i></span><small>👇 リンクから・登録なしですぐ遊べるよ</small></div>
+</div>
+</body>
+</html>

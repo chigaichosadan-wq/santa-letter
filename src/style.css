@@ -267,3 +267,12 @@ button.linkbtn{background:none;border:0;box-shadow:none;color:#7a5a44;text-shado
 .envrow{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:6px auto;max-width:300px}.envrow svg{width:44px;height:31px}.tahead{margin:12px 0 4px}.tahead small{font-size:13px}
 
 @media (orientation:landscape) and (max-height:560px){#heat span{bottom:24px}}
+.logo .lsub{display:table;margin:0 auto 12px;font:900 clamp(15px,4.4vw,21px)/1 var(--pop);letter-spacing:.05em;color:#fff;text-shadow:var(--ol);padding:7px 16px 8px;border:3px solid #fff;border-radius:999px;background:linear-gradient(#5fd07c 0 46%,var(--grn) 54%);box-shadow:0 0 0 2.5px var(--ink),0 4px 0 2.5px var(--ink)}
+.locked button{position:relative}.locked button::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.42) 0 12px,rgba(255,255,255,.14) 12px 24px)}
+.locked button .lock{position:absolute;right:-6px;top:-12px;font:900 13px/1 var(--pop);font-style:normal;color:#fff;text-shadow:var(--ol);padding:5px 10px;border:3px solid #fff;border-radius:999px;background:linear-gradient(#ffcf4a,#e08a10);box-shadow:0 0 0 2.5px var(--ink);transform:rotate(6deg);z-index:2}
+.locked{position:relative}
+.lockbox b{display:block}
+.tamodes.locked{margin-top:26px}.locked .lock{white-space:nowrap}
+.tamodes.locked .lock{font-size:11px;padding:4px 8px;top:-26px;right:auto;left:50%;transform:translateX(-50%) rotate(-3deg)}
+.lockbox{padding:8px 12px;font-size:14px;line-height:1.5}
+.lockbox b{font-size:21px}

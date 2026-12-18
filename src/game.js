@@ -162,16 +162,17 @@ function santaMenu(){resetRound();S.mode='santa';S.phase='santaMenu';hud();setHa
  if(!api.available){goTitle();toast('今はさがせないよ（準備中）',3000);return}
  const open=santaOpen(),b5=taBest(5),b10=taBest(10);
  $('#santaCard').innerHTML=`<div class="tab r">サンタになる</div><h2><span class="gt" data-t="どの手紙をさがす？"><i>どの手紙をさがす？</i></span></h2>
-  ${open?`<div class="modes"><button id="bPickR" class="mode"><b>${diceSvg}</b><span>おまかせ<small>新しい手紙や、まだ見つかってない手紙が出やすいよ</small></span></button>
-  <button id="bPickU" class="mode grn"><b>${envSvg('#c4262e')}</b><span>まだだれにも見つかってない手紙<small>最初の発見者になれるかも！</small></span></button></div>
-  <p class="tahead"><b>⏱ タイムアタック</b><br><small>ランダムな手紙をつづけてさがして、合計タイムで勝負！</small></p>
-  <div class="tamodes"><button id="bTA5" class="grn">5通<small>${b5!=null?`ベスト${fmtSec(b5)}秒`:'1通60秒'}</small></button><button id="bTA10">10通<small>${b10!=null?`ベスト${fmtSec(b10)}秒`:'1通60秒'}</small></button></div>`
-  :`<div class="lockbox">サンタの出発は<br><b>12月21日（月）</b><br>あと${daysLeft()}日！それまでは手紙をかくして、サンタを待とう。<br><small>友だちから届いたリンクやコードの手紙は、今すぐさがせるよ</small></div>
+  ${open?'':`<div class="lockbox">サンタの出発は<b>12月21日（月）</b>あと${daysLeft()}日！<br><small>それまでは手紙をかくして待とう。友だちから届いたリンクやコードの手紙は、今すぐさがせるよ</small></div>
   <div class="row"><button id="bLockKid" class="grn">手紙をかくす</button></div>`}
+  <div class="modes${open?'':' locked'}"><button id="bPickR" class="mode"><b>${diceSvg}</b><span>おまかせ<small>新しい手紙や、まだ見つかってない手紙が出やすいよ</small></span>${open?'':'<em class="lock">🔒12/21解禁</em>'}</button>
+  <button id="bPickU" class="mode grn"><b>${envSvg('#c4262e')}</b><span>まだだれにも見つかってない手紙<small>最初の発見者になれるかも！</small></span>${open?'':'<em class="lock">🔒12/21解禁</em>'}</button></div>
+  <p class="tahead"><b>⏱ タイムアタック</b><br><small>ランダムな手紙をつづけてさがして、合計タイムで勝負！</small></p>
+  <div class="tamodes${open?'':' locked'}"><button id="bTA5" class="grn">5通<small>${b5!=null?`ベスト${fmtSec(b5)}秒`:'1通60秒'}</small>${open?'':'<em class="lock">🔒12/21解禁</em>'}</button><button id="bTA10">10通<small>${b10!=null?`ベスト${fmtSec(b10)}秒`:'1通60秒'}</small>${open?'':'<em class="lock">🔒12/21解禁</em>'}</button></div>
   <div class="linkbox"><input id="codeIn" maxlength="6" placeholder="手紙のコード（6文字）" autocapitalize="characters" autocomplete="off" spellcheck="false"><button id="bCode" class="sub">さがす</button></div>
   <div class="row"><button id="bSantaBack" class="sub small">もどる</button></div>`;
- if(open){$('#bPickR').onclick=()=>pickAndLoad('random');$('#bPickU').onclick=()=>pickAndLoad('unfound');$('#bTA5').onclick=()=>taPrepare(5);$('#bTA10').onclick=()=>taPrepare(10)}
- else $('#bLockKid').onclick=startKid;
+ const gate=fn=>()=>{if(santaOpen())return fn();SND.miss();toast(`12月21日にサンタ出発！あと${daysLeft()}日まってね`,2600)};
+ $('#bPickR').onclick=gate(()=>pickAndLoad('random'));$('#bPickU').onclick=gate(()=>pickAndLoad('unfound'));$('#bTA5').onclick=gate(()=>taPrepare(5));$('#bTA10').onclick=gate(()=>taPrepare(10));
+ if(!open)$('#bLockKid').onclick=startKid;
  $('#bCode').onclick=()=>{const c=$('#codeIn').value.trim().toUpperCase();if(c.length<6){toast('6文字のコードを入れてね',2200);return}loadByCode(c)};
  $('#bSantaBack').onclick=goTitle}
 function santaBusy(t){S.mode='santa';screen('#sSanta');hud();setHands(null);$('#santaCard').innerHTML=`<div class="tab r">サンタになる</div><p class="busy">${esc(t)}</p>`}
