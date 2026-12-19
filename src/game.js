@@ -66,7 +66,7 @@ function toggleCrouch(){if(!canMove())return;P.crouch=!P.crouch;updCrouch();SND.
 $('#crouch').onclick=toggleCrouch;
 
 /* ---------- title ---------- */
-function goTitle(){if(location.search)history.replaceState(null,'',location.pathname);resetRound();S.phase='title';S.mode='duo';screen('#sTitle');show('#modePaper',true);show('#duoPaper',false);hud();setHands(null);playMusic('wish',.26)}
+function goTitle(){loadStats();if(location.search)history.replaceState(null,'',location.pathname);resetRound();S.phase='title';S.mode='duo';screen('#sTitle');show('#modePaper',true);show('#duoPaper',false);hud();setHands(null);playMusic('wish',.26)}
 $('#bModeDuo').onclick=()=>{show('#modePaper',false);show('#duoPaper',true)};
 $('#bDuoBack').onclick=()=>{show('#modePaper',true);show('#duoPaper',false)};
 $('#bModeKid').onclick=()=>startKid();
@@ -264,6 +264,15 @@ function taResult(){const T_=S.ta,nf=T_.res.filter(r=>r.found).length,prev=taBes
  screen('#sResult');confetti();bindShare($('#resCard'),text,url);
  $('#bTAAgain').onclick=()=>taPrepare(T_.want);$('#bHome').onclick=goTitle}
 
+/* ---------- site totals on the title ---------- */
+let statsT=0;
+async function loadStats(){const now=Date.now();if(now-statsT<20000)return;statsT=now;
+ let s=null;try{s=await api.siteStats()}catch(e){}
+ if(!s||!s.letters)return;const el=$('#stats');
+ el.innerHTML=`<span class="si">🎁</span><span>これまでに<b data-n="${s.letters}">0</b>通の願いごとがかくされたよ<small>サンタが見つけたのは<b data-n="${s.found}">0</b>回</small></span>`;show('#stats',true);
+ const bs=el.querySelectorAll('b[data-n]'),t0=performance.now(),dur=1200;
+ const step=()=>{const k=Math.min(1,(performance.now()-t0)/dur),e=1-(1-k)**3;bs.forEach(b=>b.textContent=Math.round(+b.dataset.n*e).toLocaleString());if(k<1)requestAnimationFrame(step)};step()}
+
 /* ---------- unlock date ---------- */
 const OPEN_AT=Date.parse('2026-12-21T00:00:00+09:00');
 function santaOpen(){return Date.now()>=OPEN_AT||!!S.isAdmin}
@@ -452,5 +461,5 @@ function frame(){const dt=Math.min(clock.getDelta(),.05);T+=dt;cineFrame(dt);ash
 window.__S=S;window.__game={startCine:goCine,get cine(){return cineState()},camera,P,cols,containers,pick,applyCam,J,keys};
 setHands(null);screen('#sTitle');show('#load',false);frame();
 {const code=new URLSearchParams(location.search).get('l');if(code&&api.available)loadByCode(code);else checkNews()}
-updSantaSub();
+updSantaSub();loadStats();
 api.hasSession().then(s=>s&&api.isAdmin()).then(a=>{S.isAdmin=!!a;updSantaSub()}).catch(()=>{});

@@ -88,3 +88,11 @@ async function mockRpc(name, a) {
     case 'is_admin': return false;
   }
 }
+
+// 累計の数（ログイン不要。関数がまだ無いときは null）
+export async function siteStats() {
+  if (!sb) return mock ? {letters: 0, plays: 0, found: 0} : null;
+  const {data, error} = await sb.rpc('site_stats');
+  if (error) { console.warn(error.message); return null; }
+  return data;
+}

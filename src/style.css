@@ -291,3 +291,9 @@ button.linkbtn{background:none;border:0;box-shadow:none;color:#7a5a44;text-shado
 .gift.shake{animation:giftshake .5s ease-in-out}
 @keyframes giftshake{20%{transform:rotate(-3deg)}40%{transform:rotate(3deg)}60%{transform:rotate(-2deg)}80%{transform:rotate(1.5deg)}}
 .mode.gift{padding-bottom:34px;padding-right:22%}.gift .gtag{left:auto;right:-8px;top:-24px;transform:rotate(9deg)}
+/* ---------- site totals ---------- */
+.stats{display:flex;align-items:center;gap:10px;margin:4px 0 10px;padding:8px 14px;border-radius:18px;background:linear-gradient(#fff6d8,#ffe7a6);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);font:700 14px/1.35 var(--pop);color:var(--ink);text-align:left}
+.stats .si{font-size:30px;flex:none;animation:wobble 2.4s ease-in-out infinite}
+.stats b{font:900 24px var(--pop);color:var(--red);margin:0 2px;font-variant-numeric:tabular-nums}
+.stats small{display:block;font-size:12.5px;color:#7a5a44}
+.stats small b{font-size:15px;color:#2f6b4f}
