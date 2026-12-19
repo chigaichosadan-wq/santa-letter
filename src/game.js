@@ -268,7 +268,8 @@ function taResult(){const T_=S.ta,nf=T_.res.filter(r=>r.found).length,prev=taBes
 const OPEN_AT=Date.parse('2026-12-21T00:00:00+09:00');
 function santaOpen(){return Date.now()>=OPEN_AT||!!S.isAdmin}
 const daysLeft=()=>Math.max(1,Math.ceil((OPEN_AT-Date.now())/864e5));
-function updSantaSub(){const e=$('#santaSub');if(e)e.textContent=santaOpen()?'サンタになって、だれかがかくした手紙を90秒でさがそう。5通・10通のタイムアタックも！':`12月21日にサンタ出発！あと${daysLeft()}日。リンクやコードで届いた手紙は今すぐさがせるよ`}
+function updSantaSub(){const e=$('#santaSub'),o=santaOpen();if(e)e.textContent=o?'サンタになって、だれかがかくした手紙を90秒でさがそう。5通・10通のタイムアタックも！':'リンクやコードで届いた手紙を、サンタになって90秒でさがそう';show('#bGift',!o)}
+$('#bGift').onclick=()=>{const b=$('#bGift');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');SND.miss();toast(`サンタモードは12月21日に解禁！あと${daysLeft()}日まってね`,2800)};
 
 /* ---------- heat meter (auto, last seconds) & magnifier ---------- */
 const HEAT=['❄さむい…','♨あったかい','🔥あつい！'];
@@ -428,7 +429,7 @@ addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
 const clock=new THREE.Clock();let T=0,stepT=0;const tmp=new THREE.Vector3();
 function frame(){const dt=Math.min(clock.getDelta(),.05);T+=dt;cineFrame(dt);ashFrame(dt);
  if(fly){const k=clamp((performance.now()-fly.s)/fly.d,0,1),e=1-(1-k)**3;camera.position.lerpVectors(fly.p0,fly.p1,e);lookTmp.lerpVectors(fly.l0,fly.l1,e);camera.lookAt(lookTmp);if(k>=1)fly=null}
- else if(S.phase==='title'){const a=T*.08;camera.position.set(Math.sin(a)*3.2+.4,2.1+Math.sin(T*.3)*.2,Math.cos(a)*3+.8);camera.lookAt(-1.2,1,-1.6)}
+ else if(S.phase==='title'){camera.position.set(.4,1.5+Math.sin(T*.25)*.04,.9);camera.rotation.set(-.07+Math.sin(T*.17)*.06,.6+T*.055,0)}
  else if(canMove()){const R=ROLE[P.role];let fx=-J.y,sx=J.x;
   if(keys.KeyW||keys.ArrowUp)fx+=1;if(keys.KeyS||keys.ArrowDown)fx-=1;if(keys.KeyA)sx-=1;if(keys.KeyD)sx+=1;if(keys.ArrowLeft)P.yaw+=dt*2;if(keys.ArrowRight)P.yaw-=dt*2;
   const l=Math.hypot(fx,sx);if(l>1){fx/=l;sx/=l}

@@ -276,3 +276,18 @@ button.linkbtn{background:none;border:0;box-shadow:none;color:#7a5a44;text-shado
 .tamodes.locked .lock{font-size:11px;padding:4px 8px;top:-26px;right:auto;left:50%;transform:translateX(-50%) rotate(-3deg)}
 .lockbox{padding:8px 12px;font-size:14px;line-height:1.5}
 .lockbox b{font-size:21px}
+/* ---------- title: room view behind ---------- */
+#sTitle.roomv{isolation:isolate;background:linear-gradient(rgba(70,10,14,.62) 0%,rgba(40,8,10,.18) 30%,rgba(40,8,10,.18) 65%,rgba(50,8,12,.62) 100%)}
+/* ---------- gift-wrapped santa mode ---------- */
+.mode.gift{position:relative;overflow:visible;background:repeating-linear-gradient(45deg,#1d8a42 0 16px,#25a352 16px 32px);margin-top:6px}
+.mode.gift>b,.mode.gift>span{opacity:.82}
+.gift .rib{position:absolute;pointer-events:none;border:3px solid var(--ink)}
+.gift .rib.v{top:-7px;bottom:-11px;left:84%;width:22px;border-top:0;border-bottom:0;background:linear-gradient(90deg,#d8951a,#ffd23f 35%,#fff0a0 50%,#ffd23f 65%,#d8951a)}
+.gift .rib.h{left:-7px;right:-7px;top:auto;bottom:10px;height:20px;border-left:0;border-right:0;background:linear-gradient(#d8951a,#ffd23f 35%,#fff0a0 50%,#ffd23f 65%,#d8951a)}
+.gift .rib.d{left:72%;right:-14px;top:50%;height:11px;margin-top:-2px;transform:rotate(-24deg);border-width:2.5px;border-radius:6px;background:repeating-linear-gradient(90deg,#e0322c 0 11px,#fff 11px 22px)}
+.gift .bow{position:absolute;left:84%;top:auto;bottom:0;width:76px;height:48px;margin:0 0 -6px -38px;filter:drop-shadow(0 3px 0 var(--ink))}
+.gift .gtag{position:absolute;right:-10px;top:-20px;font:900 14px/1.1 var(--pop);font-style:normal;text-align:center;color:var(--ink);text-shadow:none;padding:7px 12px 7px 16px;background:#fff8e3;border:3px solid var(--ink);border-radius:6px 12px 12px 6px;transform:rotate(9deg);box-shadow:0 3px 0 var(--ink)}
+.gift .gtag::before{content:"";position:absolute;left:5px;top:50%;width:7px;height:7px;margin-top:-4px;border-radius:50%;background:#c71f24;border:2px solid var(--ink)}
+.gift.shake{animation:giftshake .5s ease-in-out}
+@keyframes giftshake{20%{transform:rotate(-3deg)}40%{transform:rotate(3deg)}60%{transform:rotate(-2deg)}80%{transform:rotate(1.5deg)}}
+.mode.gift{padding-bottom:34px;padding-right:22%}.gift .gtag{left:auto;right:-8px;top:-24px;transform:rotate(9deg)}
