@@ -271,7 +271,7 @@ async function loadStats(){const now=Date.now();if(now-statsT<20000)return;stats
  if(!s||!s.letters)return;const el=$('#stats');
  el.innerHTML=`<span class="si">🎁</span><span>これまでに<b data-n="${s.letters}">0</b>通の願いごとがかくされたよ<small>サンタが見つけたのは<b data-n="${s.found}">0</b>回</small></span>`;show('#stats',true);
  const bs=el.querySelectorAll('b[data-n]'),t0=performance.now(),dur=1200;
- const step=()=>{const k=Math.min(1,(performance.now()-t0)/dur),e=1-(1-k)**3;bs.forEach(b=>b.textContent=Math.round(+b.dataset.n*e).toLocaleString());if(k<1)requestAnimationFrame(step)};step()}
+ const step=()=>{const k=Math.min(1,(performance.now()-t0)/dur),e=1-(1-k)**3;bs.forEach(b=>b.textContent=Math.round(+b.dataset.n*e).toLocaleString());if(k<1)requestAnimationFrame(step)};step();setTimeout(()=>bs.forEach(b=>b.textContent=(+b.dataset.n).toLocaleString()),dur+300)}
 
 /* ---------- unlock date ---------- */
 const OPEN_AT=Date.parse('2026-12-21T00:00:00+09:00');
