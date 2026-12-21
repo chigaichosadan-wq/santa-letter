@@ -297,3 +297,18 @@ button.linkbtn{background:none;border:0;box-shadow:none;color:#7a5a44;text-shado
 .stats b{font:900 24px var(--pop);color:var(--red);margin:0 2px;font-variant-numeric:tabular-nums}
 .stats small{display:block;font-size:12.5px;color:#7a5a44}
 .stats small b{font-size:15px;color:#2f6b4f}
+/* ---------- unlock: unwrap the gift ---------- */
+#bModeSanta{position:relative;overflow:visible}
+#bModeSanta .newb{position:absolute;right:-8px;top:-14px;font:900 14px/1 var(--pop);font-style:normal;white-space:nowrap;color:#fff;text-shadow:var(--ol);padding:6px 12px;border:3px solid #fff;border-radius:999px;background:linear-gradient(#ffcf4a,#e08a10);box-shadow:0 0 0 2.5px var(--ink);transform:rotate(8deg);animation:newb 1.2s ease-in-out infinite}
+@keyframes newb{50%{transform:rotate(8deg) scale(1.12)}}
+.gift.unwrap .rib.v{animation:ribv .7s ease-in forwards}
+.gift.unwrap .rib.h{animation:ribh .7s ease-in forwards}
+.gift.unwrap .rib.d{animation:ribd .7s ease-in forwards}
+.gift.unwrap .bow{animation:bowfly .8s cubic-bezier(.3,-.4,.7,1) forwards}
+.gift.unwrap .gtag{animation:bowfly .8s .05s cubic-bezier(.3,-.4,.7,1) forwards}
+.gift.unwrap{animation:giftgone .55s .8s ease-in forwards}
+@keyframes ribv{to{transform:translateY(-160%);opacity:0}}
+@keyframes ribh{to{transform:translateX(130%);opacity:0}}
+@keyframes ribd{to{transform:rotate(-24deg) translateX(160%);opacity:0}}
+@keyframes bowfly{to{transform:translateY(-220px) rotate(200deg) scale(1.4);opacity:0}}
+@keyframes giftgone{to{transform:scale(1.08);opacity:0;filter:brightness(1.6)}}

@@ -277,7 +277,15 @@ async function loadStats(){const now=Date.now();if(now-statsT<20000)return;stats
 const OPEN_AT=Date.parse('2026-12-21T00:00:00+09:00');
 function santaOpen(){return Date.now()>=OPEN_AT||!!S.isAdmin}
 const daysLeft=()=>Math.max(1,Math.ceil((OPEN_AT-Date.now())/864e5));
-function updSantaSub(){const e=$('#santaSub'),o=santaOpen();if(e)e.textContent=o?'サンタになって、だれかがかくした手紙を90秒でさがそう。5通・10通のタイムアタックも！':'リンクやコードで届いた手紙を、サンタになって90秒でさがそう';show('#bGift',!o)}
+function updSantaSub(){const e=$('#santaSub'),o=santaOpen();if(e)e.textContent=o?'サンタになって、だれかがかくした手紙を90秒でさがそう。5通・10通のタイムアタックも！':'リンクやコードで届いた手紙を、サンタになって90秒でさがそう';
+ const fresh=Date.now()>=OPEN_AT&&Date.now()<NEW_UNTIL,sb=$('#bModeSanta');sb.classList.toggle('newopen',fresh);
+ if(fresh&&!sb.querySelector('.newb'))sb.insertAdjacentHTML('beforeend','<em class="newb">解禁！</em>');
+ if(o&&fresh&&!localStorage.getItem('giftOpened')){if(!unwrapDone){unwrapDone=true;unwrapGift()}return}
+ show('#bGift',!o)}
+const NEW_UNTIL=Date.parse('2026-12-26T00:00:00+09:00');let unwrapDone=false;
+function unwrapGift(){const b=$('#bGift');show('#bGift',true);b.onclick=null;
+ setTimeout(()=>{b.classList.add('unwrap');SND.found();confetti();toast('🎉 サンタモード解禁！「手紙をさがす」から遊べるよ',3500)},900);
+ setTimeout(()=>{show('#bGift',false);b.classList.remove('unwrap');try{localStorage.setItem('giftOpened','1')}catch(e){}},2400)}
 $('#bGift').onclick=()=>{const b=$('#bGift');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');SND.miss();toast(`サンタモードは12月21日に解禁！あと${daysLeft()}日まってね`,2800)};
 
 /* ---------- heat meter (auto, last seconds) & magnifier ---------- */
